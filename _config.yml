@@ -12,7 +12,7 @@ language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
-url: https://blog.tobeai.cc
+url: https://www.tobeai.cc
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
