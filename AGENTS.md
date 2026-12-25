@@ -34,6 +34,7 @@ Hexo 8 + Butterfly 主题的源工程。线上站点 https://blog.tobeai.cc 。�
 
 - **`CDN.third_party_provider` 只认 `local / jsdelivr / unpkg / cdnjs / custom`**。填 `npmmirror` 不报错，但第三方库链接全部变空（Font Awesome 图标整组消失）；`local` 需要 theme 包自带 `source/pluginsSrc/`，npm 包不带。国内可用的写法是 `custom` + `custom_format: https://registry.npmmirror.com/${name}/${version}/files/${min_file}`（版本号前没有 @），已实测 CSS 与 4 个字体文件 200。
 - hexo-pagination 3.x 在零文章时不产出首页和归档页，`scripts/empty-site-fallback.js` 负责兜底（含侧栏作者卡会链接到的标签/分类空页）；删除后根路径会 404。
+- `source/404.md`（`type: 404`，Butterfly 自带模板）不可删：Cloudflare Pages 在站点没有顶层 `404.html` 时按单页应用处理，任何未知路径都会返回 200 加首页内容（软 404）。
 - 零文章期菜单只放 首页/归档/关于；标签、分类菜单项等有文章后再加。
 - `_config.yml` 的 `theme` 填主题名 `butterfly`，不是包名 `hexo-theme-butterfly`（填错不报错，只出一串 `WARN No layout`）。
 - `npx hexo <命令>` 若只打印帮助且退出码为 0，查 `package.json` 是否带 `"hexo": {…}` 字段；判定生成成功看 `public/index.html`，别信退出码。
