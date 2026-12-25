@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+db.json
+*.log
+node_modules/
+public/
+.deploy*/
+# 主题选型用的平行预览工程，不入库
+.previews/
+_multiconfig.yml

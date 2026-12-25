@@ -1,0 +1,99 @@
+# Hexo 站点配置 —— 黄一度的 AI-native 组织实践（blog.tobeai.cc）
+# 品牌文案真相源：~/projects/content_gen/context/brand.md 与 profile.md。标题、标语、简介、关于页均逐字取自该处，勿在本文件自行补写资历或联系方式。
+## Docs: https://hexo.io/docs/configuration.html
+
+# Site
+title: 黄一度的 AI-native 组织实践
+subtitle: '让 AI 进入组织，而不只是进入工具箱'
+description: '研究并实践传统组织如何迁移为 AI Native 组织，为老板、创始人和业务负责人提供可验证、可执行、有边界的组织与流程改造方法。'
+keywords: '黄一度,ToBeAI,AI-native 组织,组织迁移,Agent 工作流'
+author: 黄一度
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://blog.tobeai.cc
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+# 按 Butterfly 主题官方推荐配置，代码块样式由主题自带
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: '  '
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Include / Exclude file(s)
+include:
+exclude:
+ignore:
+
+# Extensions
+theme: butterfly
+
+# 本地搜索：Butterfly 的 local_search 读取 search.xml（由 hexo-generator-search 生成）
+search:
+  path: search.xml
+  field: post
+  content: true
+
+# Deployment
+# 线上由 Cloudflare Pages 在 git push 后执行 `npm ci && npm run build` 并发布 public/，不在本机 deploy
+deploy:
+  type: ''
