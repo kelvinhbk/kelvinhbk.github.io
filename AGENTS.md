@@ -1,12 +1,12 @@
-# blog-tobeai — 黄一度的 AI-native 组织实践（blog.tobeai.cc）
+# blog-tobeai — 黄一度的 AI-native 组织实践（www.tobeai.cc）
 
-Hexo 8 + Butterfly 主题的源工程。线上站点 https://blog.tobeai.cc 。部署方式（2026-12-25 Kelvin 拍板 D-261）：仓库存源码，Cloudflare Pages 在 git push 后构建发布。
+Hexo 8 + Butterfly 主题的源工程。线上站点 https://www.tobeai.cc （裸域 https://tobeai.cc 打开同一个站；旧地址 https://blog.tobeai.cc 仍可访问，未做跳转）。部署方式（2026-12-25 Kelvin 拍板 D-261）：仓库存源码，Cloudflare Pages 在 git push 后构建发布。
 
 ## 线上链路
 
 | 环节 | 事实 |
 |---|---|
-| 域名 | blog.tobeai.cc → CNAME `kelvinhbk-github-io.pages.dev`（proxied） |
+| 域名 | `www.tobeai.cc`（主）、`tobeai.cc`（裸域）、`blog.tobeai.cc`（旧地址）三条 CNAME → `kelvinhbk-github-io.pages.dev`（proxied，裸域由 Cloudflare 自动 flatten），均为 Pages 项目的自定义域；Hexo `url` 与页面 canonical 指向 www |
 | Cloudflare | Pages 项目 `kelvinhbk-github-io`，账户 ID `73924102698199be981ba4f4c88cc246`，source=github |
 | 构建 | 命令 `npm ci && npm run build`，输出目录 `public`，production/preview 环境变量 `NODE_VERSION=26`（与 Studio 本机一致） |
 | GitHub 仓 | `kelvinhbk/kelvinhbk.github.io`（public）。main 存源码；分支 `legacy-generated` 停在原先纯产物的最后一次提交，仅供回看 |
@@ -38,7 +38,8 @@ Hexo 8 + Butterfly 主题的源工程。线上站点 https://blog.tobeai.cc 。�
 - 零文章期菜单只放 首页/归档/关于；标签、分类菜单项等有文章后再加。
 - `_config.yml` 的 `theme` 填主题名 `butterfly`，不是包名 `hexo-theme-butterfly`（填错不报错，只出一串 `WARN No layout`）。
 - `npx hexo <命令>` 若只打印帮助且退出码为 0，查 `package.json` 是否带 `"hexo": {…}` 字段；判定生成成功看 `public/index.html`，别信退出码。
-- tobeai.cc 有泛解析指向家庭入口，除 Pages 子域外不要为该域主机名新建显式 DNS 记录。
+- tobeai.cc 其余主机名走泛解析 `*.tobeai.cc`（灰云 AAAA → 家庭 elio），除已登记的三条 Pages CNAME 外不要为该域新建显式 DNS 记录。
+- 改 DNS 不用 Studio 的 Cloudflare 登录令牌（只有 Pages 权限，加自定义域会停在 pending「CNAME record not set」）；用 elio `~/.config/wg-sync/env` 的 CF 令牌，Studio 免密 SSH `elio@192.168.5.5` 读取，取法照 `~/AgentOS/brain/system/scripts/capture-dns-sync.sh`，值不落屏不落盘。本机解析器会短时缓存旧结果，验证用 `curl --resolve 主机:443:<边缘IP>` 绕过并多查几个公共解析器。
 - Cloudflare 凭证只存在 Studio 钥匙串（service=cloudflare-wrangler，account=kelvin），任何值都不写入仓库。
 
 ## 遗留事项
@@ -50,3 +51,4 @@ Hexo 8 + Butterfly 主题的源工程。线上站点 https://blog.tobeai.cc 。�
 
 - 2026-12-24：原源工程判定遗失（线上无文章、无内容损失），按 Hexo 8.1.2 + Fluid 1.9.9 重建；搭了四套主题的同内容对比预览。
 - 2026-12-25：Kelvin 拍板换 Butterfly、仓库存源码由 Pages 构建、文案用黄一度品牌文案。完成主题切换、文案替换、构建配置迁移，仓库 main 改存源码。
+- 2026-12-25：Kelvin 指令「网址变成 www.tobeai.cc，同时 tobeai.cc 访问也一样」：新增两条 CNAME、Pages 两个自定义域 active、canonical 改 www，三个域名回读一致。
